@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { HelperText, Text, TextInput } from 'react-native-paper';
 
+import { PasswordInput } from '../../components/ui/PasswordInput';
+import { PhoneInput } from '../../components/ui/PhoneInput';
 import { ROUTES } from '../../constants/routes';
 import { useRegister } from '../../features/auth/hooks/useRegister';
 
@@ -28,7 +30,6 @@ export default function RegisterScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Logo placeholder */}
         <Text style={styles.logo}>🛵</Text>
 
         <Text variant="headlineMedium" style={styles.title}>
@@ -66,29 +67,27 @@ export default function RegisterScreen() {
           )}
         />
 
-        {/* Email */}
+        {/* Apellido */}
         <Controller
           control={control}
-          name="email"
+          name="sur_name"
           render={({ field: { onChange, onBlur, value } }) => (
             <View style={styles.fieldWrapper}>
               <TextInput
                 mode="outlined"
-                label="Email"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
+                label="Apellido"
+                autoCapitalize="words"
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
-                error={!!errors.email}
+                error={!!errors.sur_name}
                 outlineColor="#d1d5db"
                 activeOutlineColor="#fc6b2b"
                 style={styles.input}
               />
-              {errors.email && (
+              {errors.sur_name && (
                 <HelperText type="error" visible>
-                  {errors.email.message}
+                  {errors.sur_name.message}
                 </HelperText>
               )}
             </View>
@@ -98,25 +97,18 @@ export default function RegisterScreen() {
         {/* Teléfono */}
         <Controller
           control={control}
-          name="phone"
-          render={({ field: { onChange, onBlur, value } }) => (
+          name="phone_number"
+          render={({ field: { onChange, value } }) => (
             <View style={styles.fieldWrapper}>
-              <TextInput
-                mode="outlined"
-                label="Teléfono"
-                keyboardType="phone-pad"
-                autoComplete="tel"
+              <Text style={styles.label}>Número de teléfono</Text>
+              <PhoneInput
                 value={value}
                 onChangeText={onChange}
-                onBlur={onBlur}
-                error={!!errors.phone}
-                outlineColor="#d1d5db"
-                activeOutlineColor="#fc6b2b"
-                style={styles.input}
+                error={!!errors.phone_number}
               />
-              {errors.phone && (
+              {errors.phone_number && (
                 <HelperText type="error" visible>
-                  {errors.phone.message}
+                  {errors.phone_number.message}
                 </HelperText>
               )}
             </View>
@@ -127,20 +119,13 @@ export default function RegisterScreen() {
         <Controller
           control={control}
           name="password"
-          render={({ field: { onChange, onBlur, value } }) => (
+          render={({ field: { onChange, value } }) => (
             <View style={styles.fieldWrapper}>
-              <TextInput
-                mode="outlined"
-                label="Contraseña"
-                secureTextEntry
-                autoComplete="new-password"
+              <Text style={styles.label}>Contraseña</Text>
+              <PasswordInput
                 value={value}
                 onChangeText={onChange}
-                onBlur={onBlur}
                 error={!!errors.password}
-                outlineColor="#d1d5db"
-                activeOutlineColor="#fc6b2b"
-                style={styles.input}
               />
               {errors.password && (
                 <HelperText type="error" visible>
@@ -151,39 +136,10 @@ export default function RegisterScreen() {
           )}
         />
 
-        {/* Confirmar contraseña */}
-        <Controller
-          control={control}
-          name="confirmPassword"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <View style={styles.fieldWrapper}>
-              <TextInput
-                mode="outlined"
-                label="Confirmar contraseña"
-                secureTextEntry
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={!!errors.confirmPassword}
-                outlineColor="#d1d5db"
-                activeOutlineColor="#fc6b2b"
-                style={styles.input}
-              />
-              {errors.confirmPassword && (
-                <HelperText type="error" visible>
-                  {errors.confirmPassword.message}
-                </HelperText>
-              )}
-            </View>
-          )}
-        />
-
-        {/* Server error */}
         {serverError && (
           <Text style={styles.serverError}>{serverError}</Text>
         )}
 
-        {/* Submit button */}
         <TouchableOpacity
           style={[styles.primaryButton, isLoading && styles.primaryButtonDisabled]}
           onPress={onSubmit}
@@ -196,7 +152,6 @@ export default function RegisterScreen() {
           )}
         </TouchableOpacity>
 
-        {/* Sign in link */}
         <TouchableOpacity
           style={styles.linkContainer}
           onPress={() => router.push(ROUTES.SIGN_IN)}
@@ -240,7 +195,13 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   fieldWrapper: {
-    marginBottom: 4,
+    marginBottom: 12,
+  },
+  label: {
+    fontSize: 14,
+    color: '#374151',
+    marginBottom: 6,
+    fontWeight: '500',
   },
   input: {
     backgroundColor: '#fff',

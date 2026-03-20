@@ -1,12 +1,15 @@
 export interface User {
   id: string;
   name: string;
+  sur_name: string;
   email: string;
   phone: string;
+  birthday_date: string;
+  role: string;
 }
 
 export interface SignInRequest {
-  email: string;
+  phone_number: string;
   password: string;
 }
 
@@ -17,10 +20,9 @@ export interface SignInResponse {
 
 export interface RegisterRequest {
   name: string;
-  email: string;
-  phone: string;
+  sur_name: string;
+  phone_number: string;
   password: string;
-  password_confirmation: string;
 }
 
 export interface RegisterResponse {

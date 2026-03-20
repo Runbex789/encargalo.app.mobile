@@ -10,30 +10,25 @@ import { register } from '../services/authService';
 import useAuthStore from '../store/useAuthStore';
 import type { ApiErrorResponse } from '../types/auth.types';
 
-const registerSchema = z
-  .object({
-    name: z
-      .string()
-      .min(1, 'El nombre es requerido')
-      .min(2, 'Mínimo 2 caracteres'),
-    email: z.string().min(1, 'El email es requerido').email('Email inválido'),
-    phone: z
-      .string()
-      .min(1, 'El teléfono es requerido')
-      .regex(/^\d+$/, 'Solo números')
-      .min(10, 'Mínimo 10 dígitos'),
-    password: z
-      .string()
-      .min(1, 'La contraseña es requerida')
-      .min(6, 'Mínimo 6 caracteres'),
-    confirmPassword: z
-      .string()
-      .min(1, 'Confirma tu contraseña'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Las contraseñas no coinciden',
-    path: ['confirmPassword'],
-  });
+const registerSchema = z.object({
+  name: z
+    .string()
+    .min(1, 'El nombre es requerido')
+    .min(2, 'Mínimo 2 caracteres'),
+  sur_name: z
+    .string()
+    .min(1, 'El apellido es requerido')
+    .min(2, 'Mínimo 2 caracteres'),
+  phone_number: z
+    .string()
+    .min(1, 'El teléfono es requerido')
+    .regex(/^\d+$/, 'Solo números')
+    .min(10, 'Mínimo 10 dígitos'),
+  password: z
+    .string()
+    .min(1, 'La contraseña es requerida')
+    .min(6, 'Mínimo 6 caracteres'),
+});
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
@@ -46,10 +41,9 @@ export function useRegister() {
     resolver: zodResolver(registerSchema),
     defaultValues: {
       name: '',
-      email: '',
-      phone: '',
+      sur_name: '',
+      phone_number: '',
       password: '',
-      confirmPassword: '',
     },
   });
 
@@ -59,10 +53,9 @@ export function useRegister() {
     try {
       const data = await register({
         name: values.name,
-        email: values.email,
-        phone: values.phone,
+        sur_name: values.sur_name,
+        phone_number: '+57' + values.phone_number,
         password: values.password,
-        password_confirmation: values.confirmPassword,
       });
       await setUser(data.user);
       router.replace(ROUTES.HOME);
@@ -72,13 +65,12 @@ export function useRegister() {
         const body = error.response?.data as ApiErrorResponse | undefined;
         if (status === 422) {
           if (body?.errors) {
-            const fieldMap: Partial<Record<keyof RegisterFormValues, string>> =
-              {
-                name: 'name',
-                email: 'email',
-                phone: 'phone',
-                password: 'password',
-              };
+            const fieldMap: Partial<Record<keyof RegisterFormValues, string>> = {
+              name: 'name',
+              sur_name: 'sur_name',
+              phone_number: 'phone_number',
+              password: 'password',
+            };
             let hasFieldError = false;
             for (const [apiField, formField] of Object.entries(fieldMap)) {
               const msgs = body.errors[apiField];

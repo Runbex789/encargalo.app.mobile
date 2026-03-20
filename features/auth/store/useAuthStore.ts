@@ -37,7 +37,7 @@ const useAuthStore = create<AuthState & AuthActions>((set) => ({
 
   rehydrate: async () => {
     set({ isLoading: true });
-    const user = await getUser();
+    const user = await getUser<User>();
     set({ user, isAuthenticated: user !== null, isLoading: false });
   },
 }));
