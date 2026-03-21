@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ROUTES } from "../../constants/routes";
 
 const ImagotipoEncargalo =
-  require("../../assets/images/ImagotipoEncargalo.svg") as number;
+  require("../../assets/images/ImagotipoEncargalo.png") as number;
 
 const ANIMATION_DURATION = 600;
 const EASING = Easing.out(Easing.cubic);
@@ -60,14 +60,16 @@ export default function WelcomeScreen() {
       style={styles.container}
     >
       <Animated.View style={[styles.top, topStyle]}>
-        <Image
-          source={ImagotipoEncargalo}
-          style={styles.imagotipo}
-          resizeMode="contain"
-        />
+        <View style={styles.imagotipoContainer}>
+          <Image
+            source={ImagotipoEncargalo}
+            style={styles.imagotipo}
+            resizeMode="contain"
+          />
+        </View>
         <Text style={styles.title}>{"Bienvenido a\nEncárgalo"}</Text>
         <Text style={styles.subtitle}>
-          {"Pide lo que quieras,\ndonde estés"}
+          {"Pide lo que quieras, Cuando quieras"}
         </Text>
       </Animated.View>
 
@@ -111,20 +113,32 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 24,
   },
-  imagotipo: {
-    width: 220,
-    height: 120,
+  imagotipoContainer: {
+    backgroundColor: "#fff",
+    borderRadius: 24,
+    padding: 20,
     marginBottom: 24,
+    width: 300,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 12,
+    elevation: 6,
+  },
+  imagotipo: {
+    width: 260,
+    height: 130,
   },
   title: {
-    fontSize: 32,
+    fontSize: 36,
     fontWeight: "bold",
     color: "#fff",
     textAlign: "center",
     lineHeight: 40,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 17,
     color: "rgba(255,255,255,0.85)",
     textAlign: "center",
     marginTop: 8,
