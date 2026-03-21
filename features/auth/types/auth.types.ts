@@ -21,8 +21,9 @@ export interface SignInResponse {
 export interface RegisterRequest {
   name: string;
   sur_name: string;
-  phone_number: string;
+  phone: string;
   password: string;
+  birthday_date: string;
 }
 
 export interface RegisterResponse {

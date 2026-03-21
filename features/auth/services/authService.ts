@@ -19,8 +19,16 @@ export async function signIn(
 export async function register(
   data: RegisterRequest,
 ): Promise<RegisterResponse> {
-  const response = await apiClient.post<RegisterResponse>("/users", data);
-  return response.data;
+  try {
+    const response = await apiClient.post<RegisterResponse>("/users", data);
+    return response.data;
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      console.log("Error status:", error.response?.status);
+      console.log("Error response:", JSON.stringify(error.response?.data));
+    }
+    throw error;
+  }
 }
 
 export async function logout(): Promise<void> {

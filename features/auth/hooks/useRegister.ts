@@ -1,102 +1,131 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { AxiosError } from 'axios';
-import { router } from 'expo-router';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { AxiosError } from "axios";
+import { router } from "expo-router";
+import { useState } from "react";
+import { z } from "zod";
 
-import { ROUTES } from '../../../constants/routes';
-import { register } from '../services/authService';
-import useAuthStore from '../store/useAuthStore';
-import type { ApiErrorResponse } from '../types/auth.types';
+import { ROUTES } from "../../../constants/routes";
+import { register } from "../services/authService";
+import useAuthStore from "../store/useAuthStore";
+import type { ApiErrorResponse } from "../types/auth.types";
 
-const registerSchema = z.object({
-  name: z
-    .string()
-    .min(1, 'El nombre es requerido')
-    .min(2, 'Mínimo 2 caracteres'),
-  sur_name: z
-    .string()
-    .min(1, 'El apellido es requerido')
-    .min(2, 'Mínimo 2 caracteres'),
-  phone_number: z
-    .string()
-    .min(1, 'El teléfono es requerido')
-    .regex(/^\d+$/, 'Solo números')
-    .min(10, 'Mínimo 10 dígitos'),
-  password: z
-    .string()
-    .min(1, 'La contraseña es requerida')
-    .min(6, 'Mínimo 6 caracteres'),
-});
+const nameSchema = z
+  .string()
+  .min(2, "Mínimo 2 caracteres")
+  .regex(/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/, "Solo letras y espacios");
 
-type RegisterFormValues = z.infer<typeof registerSchema>;
+const phoneSchema = z
+  .string()
+  .regex(/^\d{10}$/, "Debe tener exactamente 10 dígitos");
+
+const passwordSchema = z
+  .string()
+  .min(8, "Mínimo 8 caracteres")
+  .regex(/[A-Z]/, "Debe contener al menos 1 letra mayúscula");
 
 export function useRegister() {
   const setUser = useAuthStore((s) => s.setUser);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [direction, setDirection] = useState<"forward" | "backward">("forward");
+  const [name, setName] = useState("");
+  const [surName, setSurName] = useState("");
+  const [phone, setPhone] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const form = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
-    defaultValues: {
-      name: '',
-      sur_name: '',
-      phone_number: '',
-      password: '',
-    },
-  });
+  function nextStep(value: string) {
+    if (step === 1) {
+      const result = nameSchema.safeParse(value.trim());
+      if (!result.success) {
+        setToastMessage(result.error.issues[0].message);
+        return;
+      }
+      setName(value.trim());
+    } else if (step === 2) {
+      const result = nameSchema.safeParse(value.trim());
+      if (!result.success) {
+        setToastMessage(result.error.issues[0].message);
+        return;
+      }
+      setSurName(value.trim());
+    } else if (step === 3) {
+      const cleaned = value.replace(/\s/g, "");
+      const result = phoneSchema.safeParse(cleaned);
+      if (!result.success) {
+        setToastMessage(result.error.issues[0].message);
+        return;
+      }
+      setPhone(cleaned);
+    }
+    setDirection("forward");
+    setStep((s) => (s < 4 ? ((s + 1) as 1 | 2 | 3 | 4) : s));
+  }
 
-  const onSubmit = form.handleSubmit(async (values) => {
+  function prevStep() {
+    setDirection("backward");
+    setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : s));
+  }
+
+  async function submitRegister(password: string) {
+    const result = passwordSchema.safeParse(password);
+    if (!result.success) {
+      setToastMessage(result.error.issues[0].message);
+      return;
+    }
     setIsLoading(true);
-    setServerError(null);
     try {
       const data = await register({
-        name: values.name,
-        sur_name: values.sur_name,
-        phone_number: '+57' + values.phone_number,
-        password: values.password,
+        name,
+        sur_name: surName,
+        phone: "+57" + phone,
+        password,
+        birthday_date: "2000-02-20",
       });
       await setUser(data.user);
-      router.replace(ROUTES.HOME);
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        const status = error.response?.status;
-        const body = error.response?.data as ApiErrorResponse | undefined;
-        if (status === 422) {
-          if (body?.errors) {
-            const fieldMap: Partial<Record<keyof RegisterFormValues, string>> = {
-              name: 'name',
-              sur_name: 'sur_name',
-              phone_number: 'phone_number',
-              password: 'password',
-            };
-            let hasFieldError = false;
-            for (const [apiField, formField] of Object.entries(fieldMap)) {
-              const msgs = body.errors[apiField];
-              if (msgs && msgs.length > 0) {
-                form.setError(formField as keyof RegisterFormValues, {
-                  message: msgs[0],
-                });
-                hasFieldError = true;
-              }
-            }
-            if (!hasFieldError && body.message) {
-              setServerError(body.message);
-            }
-          } else if (body?.message) {
-            setServerError(body.message);
-          }
-        } else {
-          setServerError('Ocurrió un error. Intenta de nuevo.');
-        }
-      } else {
-        setServerError('Ocurrió un error. Intenta de nuevo.');
-      }
+      setIsSuccess(true);
+      setTimeout(() => router.replace(ROUTES.HOME), 2000);
+    } catch (err) {
+      setDirection("backward");
+      setStep(1);
+      setToastMessage(resolveError(err));
     } finally {
       setIsLoading(false);
     }
-  });
+  }
 
-  return { form, onSubmit, isLoading, serverError };
+  function clearToast() {
+    setToastMessage(null);
+  }
+
+  return {
+    step,
+    direction,
+    isLoading,
+    isSuccess,
+    toastMessage,
+    clearToast,
+    nextStep,
+    prevStep,
+    submitRegister,
+  };
+}
+
+function resolveError(err: unknown): string {
+  if (err instanceof AxiosError) {
+    const status = err.response?.status;
+    const body = err.response?.data as ApiErrorResponse | undefined;
+    if (status === 409) {
+      return "Este número ya tiene una cuenta, intenta iniciar sesión";
+    }
+    if (status === 422) {
+      return body?.message ?? "Revisa que todos los datos estén correctos";
+    }
+    if (status !== undefined && status >= 500) {
+      return "Algo salió mal, intenta en un momento";
+    }
+    if (!err.response) {
+      return "Sin conexión. Revisa tu internet";
+    }
+  }
+  return "Ocurrió un error inesperado, intenta de nuevo";
 }
