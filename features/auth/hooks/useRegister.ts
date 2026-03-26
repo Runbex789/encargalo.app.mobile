@@ -10,7 +10,7 @@ import type { ApiErrorResponse } from "../types/auth.types";
 
 const nameSchema = z
   .string()
-  .min(2, "Mínimo 2 caracteres")
+  .min(3, "Mínimo 3 caracteres")
   .regex(/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/, "Solo letras y espacios");
 
 const phoneSchema = z

@@ -1,22 +1,10 @@
-import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
-import { Button, Text } from 'react-native-paper';
+import { StyleSheet, View } from "react-native";
+import { Button, Text } from "react-native-paper";
 
-import { ROUTES } from '../../constants/routes';
-import { logout as logoutService } from '../../features/auth/services/authService';
-import useAuthStore from '../../features/auth/store/useAuthStore';
+import { useLogout } from "../../features/auth/hooks/useLogout";
 
 export default function HomeScreen() {
-  const logoutStore = useAuthStore((s) => s.logout);
-
-  const handleLogout = async () => {
-    try {
-      await logoutService();
-    } finally {
-      await logoutStore();
-      router.replace(ROUTES.SIGN_IN);
-    }
-  };
+  const { handleLogout, isLoading } = useLogout();
 
   return (
     <View style={styles.container}>
@@ -29,6 +17,7 @@ export default function HomeScreen() {
       <Button
         mode="outlined"
         onPress={handleLogout}
+        disabled={isLoading}
         style={styles.button}
         textColor="#fc6b2b"
       >
@@ -41,20 +30,20 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 24,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   title: {
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 8,
   },
   subtitle: {
-    color: '#6b7280',
+    color: "#6b7280",
     marginBottom: 32,
   },
   button: {
-    borderColor: '#fc6b2b',
+    borderColor: "#fc6b2b",
   },
 });

@@ -33,9 +33,10 @@ export async function register(
 
 export async function logout(): Promise<void> {
   try {
-    await apiClient.post("/auth/logout");
+    await apiClient.delete("/auth/logout");
   } catch (error) {
-    if (error instanceof AxiosError && error.response?.status === 401) {
+    if (error instanceof AxiosError && error.response?.status === 404) {
+      // Sesión no encontrada — ya expiró, se trata como logout exitoso
       return;
     }
     throw error;
