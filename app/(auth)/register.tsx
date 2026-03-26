@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, Eye, EyeOff } from "lucide-react-native";
+import { ChevronLeft, Eye, EyeOff } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -15,7 +15,6 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
-  withSpring,
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -50,27 +49,6 @@ function ProgressDot({ active }: ProgressDotProps) {
   );
 }
 
-function SuccessView() {
-  const scale = useSharedValue(0);
-
-  useEffect(() => {
-    scale.value = withSpring(1, { damping: 8, stiffness: 150 });
-  }, []);
-
-  const circleStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
-  return (
-    <View style={styles.successContainer}>
-      <Animated.View style={[styles.successCircle, circleStyle]}>
-        <Check size={40} color="#fff" />
-      </Animated.View>
-      <Text style={styles.successTitle}>¡Cuenta creada!</Text>
-      <Text style={styles.successSubtitle}>Bienvenido a Encárgalo</Text>
-    </View>
-  );
-}
 
 export default function RegisterScreen() {
   const insets = useSafeAreaInsets();
@@ -78,7 +56,6 @@ export default function RegisterScreen() {
     step,
     direction,
     isLoading,
-    isSuccess,
     toastMessage,
     clearToast,
     nextStep,
@@ -135,14 +112,6 @@ export default function RegisterScreen() {
         : step === 3
           ? phoneInput.replace(/\s/g, "").length < 10
           : passwordInput.length < 8 || isLoading;
-
-  if (isSuccess) {
-    return (
-      <View style={styles.container}>
-        <SuccessView />
-      </View>
-    );
-  }
 
   return (
     <KeyboardAvoidingView
@@ -398,30 +367,5 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 16,
     fontWeight: "bold",
-  },
-  successContainer: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 24,
-  },
-  successCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#52c41a",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 24,
-  },
-  successTitle: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#1a1a1a",
-    marginBottom: 8,
-  },
-  successSubtitle: {
-    fontSize: 16,
-    color: "#888",
   },
 });

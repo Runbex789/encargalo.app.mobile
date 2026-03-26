@@ -4,7 +4,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 import { ROUTES } from "../../../constants/routes";
-import { register } from "../services/authService";
+import { register, signIn } from "../services/authService";
 import useAuthStore from "../store/useAuthStore";
 import type { ApiErrorResponse } from "../types/auth.types";
 
@@ -30,7 +30,6 @@ export function useRegister() {
   const [surName, setSurName] = useState("");
   const [phone, setPhone] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   function nextStep(value: string) {
@@ -74,16 +73,20 @@ export function useRegister() {
     }
     setIsLoading(true);
     try {
-      const data = await register({
+      await register({
         name,
         sur_name: surName,
         phone: "+57" + phone,
         password,
         birthday_date: "2000-02-20",
       });
-      await setUser(data.user);
-      setIsSuccess(true);
-      setTimeout(() => router.replace(ROUTES.HOME), 2000);
+      try {
+        const user = await signIn("+57" + phone, password);
+        await setUser(user);
+      } catch {
+        setToastMessage("Cuenta creada. Por favor inicia sesión.");
+        setTimeout(() => router.replace(ROUTES.SIGN_IN), 1500);
+      }
     } catch (err) {
       setDirection("backward");
       setStep(1);
@@ -101,7 +104,6 @@ export function useRegister() {
     step,
     direction,
     isLoading,
-    isSuccess,
     toastMessage,
     clearToast,
     nextStep,
