@@ -6,4 +6,6 @@ export const ROUTES = {
 
   // App
   HOME: "/(app)/home",
+  ORDERS: "/(app)/orders",
+  PROFILE: "/(app)/profile",
 } as const;

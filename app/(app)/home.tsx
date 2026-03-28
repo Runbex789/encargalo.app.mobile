@@ -1,28 +1,15 @@
 import { StyleSheet, View } from "react-native";
-import { Button, Text } from "react-native-paper";
-
-import { useLogout } from "../../features/auth/hooks/useLogout";
+import { Text } from "react-native-paper";
 
 export default function HomeScreen() {
-  const { handleLogout, isLoading } = useLogout();
-
   return (
     <View style={styles.container}>
       <Text variant="headlineMedium" style={styles.title}>
-        🏠 Inicio
+        Inicio
       </Text>
       <Text variant="bodyMedium" style={styles.subtitle}>
         Próximamente...
       </Text>
-      <Button
-        mode="outlined"
-        onPress={handleLogout}
-        disabled={isLoading}
-        style={styles.button}
-        textColor="#fc6b2b"
-      >
-        Cerrar sesión
-      </Button>
     </View>
   );
 }
@@ -40,10 +27,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   subtitle: {
-    color: "#6b7280",
-    marginBottom: 32,
-  },
-  button: {
-    borderColor: "#fc6b2b",
+    color: "#9CA3AF",
+    textAlign: "center",
   },
 });

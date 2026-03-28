@@ -1,6 +1,7 @@
 import { Redirect, Tabs } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 
+import CustomTabBar from '../../components/navigation/CustomTabBar';
 import { ROUTES } from '../../constants/routes';
 import useAuthStore from '../../features/auth/store/useAuthStore';
 
@@ -22,14 +23,20 @@ export default function AppLayout() {
 
   return (
     <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: '#fc6b2b',
-      }}
+      tabBar={(props) => <CustomTabBar {...props} />}
+      screenOptions={{ headerShown: false }}
     >
       <Tabs.Screen
         name="home"
         options={{ title: 'Inicio', tabBarLabel: 'Inicio' }}
+      />
+      <Tabs.Screen
+        name="orders"
+        options={{ title: 'Pedidos', tabBarLabel: 'Pedidos' }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: 'Perfil', tabBarLabel: 'Perfil' }}
       />
     </Tabs>
   );
