@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import '../global.css';
+
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PaperProvider } from 'react-native-paper';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import useAuthStore from '../features/auth/store/useAuthStore';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
+const theme = {
+  colors: {
+    primary: '#fc6b2b',
+  },
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const rehydrate = useAuthStore((s) => s.rehydrate);
+
+  useEffect(() => {
+    rehydrate();
+  }, [rehydrate]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <PaperProvider theme={theme}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </PaperProvider>
+    </GestureHandlerRootView>
   );
 }
