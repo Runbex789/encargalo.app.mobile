@@ -49,6 +49,7 @@ export function AddressDrawer({ onClose }: Props) {
 
   async function handleSelect(item: UserAddress) {
     await selectAddress(item);
+    closeDrawer();
   }
 
   return (
