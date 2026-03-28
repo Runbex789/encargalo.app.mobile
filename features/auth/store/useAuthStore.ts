@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
-import { clearUser, getUser, saveUser } from '../utils/authStorage';
+import { getCurrentUser } from '../services/authService';
+import { clearUser } from '../utils/authStorage';
 import type { User } from '../types/auth.types';
 
 interface AuthState {
@@ -22,7 +23,6 @@ const useAuthStore = create<AuthState & AuthActions>((set) => ({
   isLoading: true,
 
   setUser: async (user: User) => {
-    await saveUser(user);
     set({ user, isAuthenticated: true });
   },
 
@@ -37,8 +37,12 @@ const useAuthStore = create<AuthState & AuthActions>((set) => ({
 
   rehydrate: async () => {
     set({ isLoading: true });
-    const user = await getUser<User>();
-    set({ user, isAuthenticated: user !== null, isLoading: false });
+    try {
+      const user = await getCurrentUser();
+      set({ user, isAuthenticated: true, isLoading: false });
+    } catch {
+      set({ user: null, isAuthenticated: false, isLoading: false });
+    }
   },
 }));
 
