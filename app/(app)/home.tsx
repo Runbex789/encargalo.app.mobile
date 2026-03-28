@@ -1,15 +1,25 @@
-import { StyleSheet, View } from "react-native";
-import { Text } from "react-native-paper";
+import { useState } from 'react';
+import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, View } from 'react-native';
+
+import { useHomeAddress } from '../../features/address/hooks/useHomeAddress';
+import { HomeHeader } from '../../features/home/components/HomeHeader';
 
 export default function HomeScreen() {
+  const { selectedAddress } = useHomeAddress();
+  const [scrolled, setScrolled] = useState(false);
+
+  function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    setScrolled(event.nativeEvent.contentOffset.y > 10);
+  }
+
   return (
     <View style={styles.container}>
-      <Text variant="headlineMedium" style={styles.title}>
-        Inicio
-      </Text>
-      <Text variant="bodyMedium" style={styles.subtitle}>
-        Próximamente...
-      </Text>
+      <HomeHeader selectedAddress={selectedAddress} scrolled={scrolled} />
+      <ScrollView
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={styles.content}
+      />
     </View>
   );
 }
@@ -17,17 +27,10 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    backgroundColor: "#fff",
+    backgroundColor: '#FFFFFF',
   },
-  title: {
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  subtitle: {
-    color: "#9CA3AF",
-    textAlign: "center",
+  content: {
+    flexGrow: 1,
+    padding: 16,
   },
 });
