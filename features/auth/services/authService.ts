@@ -8,7 +8,7 @@ import type {
 } from "../types/auth.types";
 
 export async function getCurrentUser(): Promise<User> {
-  const response = await apiClient.get<User>('/users');
+  const response = await apiClient.get<User>("/users");
   return response.data;
 }
 
