@@ -1,7 +1,7 @@
 import { Redirect, Tabs } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 
-import { WelcomeAddressDrawer } from '../../components/WelcomeAddressDrawer';
+import { AddressDrawer } from '../../components/AddressDrawer';
 import CustomTabBar from '../../components/navigation/CustomTabBar';
 import { ROUTES } from '../../constants/routes';
 import useAddressStore from '../../features/address/store/useAddressStore';
@@ -10,8 +10,8 @@ import useAuthStore from '../../features/auth/store/useAuthStore';
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isLoading = useAuthStore((s) => s.isLoading);
-  const showWelcomeDrawer = useAddressStore((s) => s.showWelcomeDrawer);
-  const closeWelcomeDrawer = useAddressStore((s) => s.closeWelcomeDrawer);
+  const showAddressDrawer = useAddressStore((s) => s.showWelcomeDrawer);
+  const closeAddressDrawer = useAddressStore((s) => s.closeWelcomeDrawer);
 
   if (isLoading) {
     return (
@@ -44,8 +44,8 @@ export default function AppLayout() {
           options={{ title: 'Perfil', tabBarLabel: 'Perfil' }}
         />
       </Tabs>
-      {showWelcomeDrawer && (
-        <WelcomeAddressDrawer onClose={closeWelcomeDrawer} />
+      {showAddressDrawer && (
+        <AddressDrawer onClose={closeAddressDrawer} />
       )}
     </View>
   );

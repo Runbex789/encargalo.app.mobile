@@ -7,7 +7,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function WelcomeAddressDrawer({ onClose }: Props) {
+export function AddressDrawer({ onClose }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
