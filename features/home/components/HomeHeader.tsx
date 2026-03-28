@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { Text } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -8,9 +8,10 @@ import type { UserAddress } from "../../address/types/address.types";
 interface Props {
   selectedAddress: UserAddress | null;
   scrolled: boolean;
+  onOpenDrawer: () => void;
 }
 
-export function HomeHeader({ selectedAddress, scrolled }: Props) {
+export function HomeHeader({ selectedAddress, scrolled, onOpenDrawer }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -22,7 +23,8 @@ export function HomeHeader({ selectedAddress, scrolled }: Props) {
       ]}
     >
       {/* Zona dirección */}
-      <View
+      <Pressable
+        onPress={onOpenDrawer}
         style={[
           styles.addressContainer,
           scrolled && styles.addressContainerScrolled,
@@ -49,7 +51,7 @@ export function HomeHeader({ selectedAddress, scrolled }: Props) {
             </View>
           </>
         )}
-      </View>
+      </Pressable>
 
       {/* Zona buscador */}
       <View style={styles.searchContainer}>
