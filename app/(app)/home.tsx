@@ -1,9 +1,15 @@
-import { useState } from 'react';
-import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from "react";
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
-import { useHomeAddress } from '../../features/address/hooks/useHomeAddress';
-import useAddressStore from '../../features/address/store/useAddressStore';
-import { HomeHeader } from '../../features/home/components/HomeHeader';
+import { useHomeAddress } from "../../features/address/hooks/useHomeAddress";
+import useAddressStore from "../../features/address/store/useAddressStore";
+import { HomeHeader } from "../../features/home/components/HomeHeader";
 
 export default function HomeScreen() {
   const { selectedAddress } = useHomeAddress();
@@ -16,7 +22,11 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <HomeHeader selectedAddress={selectedAddress} scrolled={scrolled} onOpenDrawer={openDrawer} />
+      <HomeHeader
+        selectedAddress={selectedAddress}
+        scrolled={scrolled}
+        onOpenDrawer={openDrawer}
+      />
       <ScrollView
         onScroll={handleScroll}
         scrollEventThrottle={16}
@@ -29,7 +39,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
   },
   content: {
     flexGrow: 1,

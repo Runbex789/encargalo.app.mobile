@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import {
   ActivityIndicator,
   Animated,
@@ -12,6 +13,8 @@ import {
 import { Text } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useRef } from "react";
+
+import { ROUTES } from "../constants/routes";
 
 import { useAddressDrawer } from "../features/address/hooks/useAddressDrawer";
 import type { UserAddress } from "../features/address/types/address.types";
@@ -95,7 +98,20 @@ export function AddressDrawer({ onClose }: Props) {
 
       {/* Footer */}
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
-        <Button label="Agregar nueva dirección" onPress={() => {}} />
+        <Button
+          label="Agregar nueva dirección"
+          onPress={() => {
+            Animated.timing(translateY, {
+              toValue: screenHeight,
+              duration: 250,
+              easing: Easing.in(Easing.cubic),
+              useNativeDriver: true,
+            }).start(() => {
+              onClose();
+              router.push(ROUTES.ADD_ADDRESS);
+            });
+          }}
+        />
       </View>
     </Animated.View>
   );

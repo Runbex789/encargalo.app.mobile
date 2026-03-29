@@ -8,4 +8,5 @@ export const ROUTES = {
   HOME: "/(app)/home",
   ORDERS: "/(app)/orders",
   PROFILE: "/(app)/profile",
+  ADD_ADDRESS: "/(app)/address/add-address",
 } as const;

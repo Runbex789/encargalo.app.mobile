@@ -42,8 +42,8 @@ export function HomeHeader({ selectedAddress, scrolled, onOpenDrawer }: Props) {
           </>
         ) : (
           <>
+            <Text style={styles.addressLine}>Mi direccion</Text>
             <View style={styles.labelRow}>
-              <Text style={styles.addressLine}>Mi direccion</Text>
               <Text style={styles.labelText}>Seleccionar dirección</Text>
               <View style={styles.chevronCircle}>
                 <Ionicons name="chevron-down" size={14} color="#111827" />

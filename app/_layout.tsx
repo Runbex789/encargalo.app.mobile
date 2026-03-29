@@ -4,6 +4,7 @@ import * as NavigationBar from "expo-navigation-bar";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { PaperProvider } from "react-native-paper";
 
@@ -23,7 +24,9 @@ export default function RootLayout() {
   }, [rehydrate]);
 
   useEffect(() => {
-    NavigationBar.setBackgroundColorAsync("#FFFFFF");
+    if (Platform.OS === "android" && Platform.Version < 35) {
+      NavigationBar.setBackgroundColorAsync("#FFFFFF");
+    }
     NavigationBar.setButtonStyleAsync("dark");
   }, []);
 
