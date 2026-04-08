@@ -1,50 +1,130 @@
-# Welcome to your Expo app 👋
+# Encárgalo Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil de Encárgalo construida con React Native y Expo. Permite a los usuarios explorar tiendas cercanas, gestionar direcciones y realizar pedidos.
 
-## Get started
+---
 
-1. Install dependencies
+## Stack
 
-   ```bash
-   npm install
-   ```
+| Tecnología | Versión |
+|---|---|
+| Expo SDK | 51 |
+| React Native | 0.74 |
+| TypeScript | strict mode |
+| React Native Paper | 5.x |
+| NativeWind | v4 |
+| Zustand | estado global |
+| Axios | HTTP |
+| Reanimated | 3.x |
+| Expo Router | v3 |
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Requisitos previos
 
-In the output, you'll find options to open the app in a
+- Node.js 18+
+- npm
+- Expo Go (dispositivo físico) o Android/iOS Emulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Instalación
 
 ```bash
-npm run reset-project
+git clone git@github.com:Runbex789/encargalo.app.mobile.git
+cd encargalo.app.mobile
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Variables de entorno
 
-## Learn more
+Copia el archivo de ejemplo y completa los valores:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cp .env.example .env
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Variable | Descripción |
+|---|---|
+| `EXPO_PUBLIC_API_URL` | URL base de la API backend |
+| `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` | API Key de Google Maps |
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## Comandos
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+# Iniciar servidor Expo
+npx expo start
+
+# Abrir en Android
+npx expo start --android
+
+# Abrir en iOS
+npx expo run:ios
+```
+
+---
+
+## Estructura del proyecto
+
+```
+app/                    → Rutas (Expo Router)
+  (auth)/               → Pantallas sin autenticación
+  (app)/                → Pantallas principales
+features/               → Módulos por dominio
+  address/              → Gestión de direcciones
+  auth/                 → Autenticación
+  home/                 → Home y tiendas cercanas
+  app/                  → Componentes globales de la app
+components/             → Componentes reutilizables globales
+store/                  → Stores Zustand globales
+services/               → Servicios globales
+lib/                    → Configuración Axios / WebSocket
+constants/              → Rutas, keys, tema
+utils/                  → Utilidades puras
+```
+
+---
+
+## Navegación
+
+La navegación está gestionada completamente por **Expo Router**. Las rutas siempre se referencian desde `constants/routes.ts`, nunca con strings literales.
+
+```ts
+import { router } from 'expo-router';
+import { ROUTES } from '@/constants/routes';
+
+router.push(ROUTES.HOME);
+```
+
+---
+
+## Convenciones
+
+- **Componentes**: PascalCase, un componente por archivo, props tipadas con `interface`
+- **Stores**: un store por dominio, siempre con selector
+- **Servicios**: `async/await`, tipados con genéricos, nunca llamar Axios desde un componente
+- **Estilos**: NativeWind v4 (Tailwind) + `StyleSheet` de React Native
+- **Animaciones de componentes**: React Native Reanimated 3
+- **Drawers / Bottom sheets**: `@gorhom/bottom-sheet`
+- **Persistencia**: `expo-secure-store`, nunca `AsyncStorage` directamente
+
+---
+
+## Git workflow
+
+```
+master    → producción
+develop   → integración
+feat/*    → nuevas funcionalidades
+fix/*     → correcciones
+refactor/ → refactorizaciones
+chore/    → tareas de mantenimiento
+```
+
+---
+
+## Licencia
+
+Privado — todos los derechos reservados.
