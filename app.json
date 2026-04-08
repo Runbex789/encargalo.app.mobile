@@ -40,7 +40,13 @@
           }
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Necesitamos tu ubicación para mostrarte las tiendas cercanas."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
