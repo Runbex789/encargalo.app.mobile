@@ -1,28 +1,51 @@
-import { StyleSheet, View } from "react-native";
-import { Button, Text } from "react-native-paper";
+import { useState } from "react";
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
-import { useLogout } from "../../features/auth/hooks/useLogout";
+import { useCurrentLocation } from "@/features/home/hooks/useCurrentLocation";
+import { useHomeAddress } from "../../features/address/hooks/useHomeAddress";
+import useAddressStore from "../../features/address/store/useAddressStore";
+import { LocationEmptyState } from "../../features/app/components/LocationEmptyState";
+import { HomeHeader } from "../../features/home/components/HomeHeader";
+import { ShopsCarousel } from "../../features/home/components/ShopsCarousel";
 
 export default function HomeScreen() {
-  const { handleLogout, isLoading } = useLogout();
+  const { error: locationError } = useCurrentLocation();
+  const [permissionGrantedOverride, setPermissionGrantedOverride] = useState(false);
+
+  const { selectedAddress } = useHomeAddress();
+  const [scrolled, setScrolled] = useState(false);
+  const openDrawer = useAddressStore((s) => s.openWelcomeDrawer);
+
+  function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    setScrolled(event.nativeEvent.contentOffset.y > 10);
+  }
 
   return (
     <View style={styles.container}>
-      <Text variant="headlineMedium" style={styles.title}>
-        🏠 Inicio
-      </Text>
-      <Text variant="bodyMedium" style={styles.subtitle}>
-        Próximamente...
-      </Text>
-      <Button
-        mode="outlined"
-        onPress={handleLogout}
-        disabled={isLoading}
-        style={styles.button}
-        textColor="#fc6b2b"
-      >
-        Cerrar sesión
-      </Button>
+      <HomeHeader
+        selectedAddress={selectedAddress}
+        scrolled={scrolled}
+        onOpenDrawer={openDrawer}
+      />
+      {locationError && !permissionGrantedOverride ? (
+        <LocationEmptyState
+          onPermissionGranted={() => setPermissionGrantedOverride(true)}
+        />
+      ) : (
+        <ScrollView
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
+          contentContainerStyle={styles.content}
+        >
+          <ShopsCarousel />
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -30,20 +53,10 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    backgroundColor: "#fff",
+    backgroundColor: "#FFFFFF",
   },
-  title: {
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  subtitle: {
-    color: "#6b7280",
-    marginBottom: 32,
-  },
-  button: {
-    borderColor: "#fc6b2b",
+  content: {
+    flexGrow: 1,
+    padding: 16,
   },
 });

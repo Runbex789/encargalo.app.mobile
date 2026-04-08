@@ -6,4 +6,9 @@ export const ROUTES = {
 
   // App
   HOME: "/(app)/home",
+  ORDERS: "/(app)/orders",
+  PROFILE: "/(app)/profile",
+  ADD_ADDRESS: "/(app)/address/add-address",
 } as const;
+
+export const shopRoute = (tag: string) => `/(app)/${tag}` as const;
